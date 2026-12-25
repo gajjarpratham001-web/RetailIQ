@@ -36,7 +36,7 @@ Fit six daily net models on expanding histories across nine origins, spaced 30 d
 
 | Model | 90-day MAE per day | RMSE | WAPE |
 |---|---:|---:|---:|
-| Last day | £15,215 | — | 61.6% |
+| Last day | £15,215 | £19,873 | 61.6% |
 | Last week | £12,507 | £18,441 | 50.7% |
 | Aligned prior year | £8,852 | £13,506 | 35.9% |
 | Exponential smoothing | £11,149 | £16,055 | 45.2% |

@@ -1,7 +1,7 @@
 FROM node:24-bookworm-slim AS dashboard
 WORKDIR /ui
 COPY frontend/ .
-RUN npm install && npm run build
+RUN npm ci && npm run build
 
 FROM python:3.12-slim-bookworm
 ENV PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 DBT_SEND_ANONYMOUS_USAGE_STATS=false

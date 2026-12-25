@@ -18,6 +18,6 @@ if ($Rebuild -or !(Test-Path 'data/.ready') -or !(Test-Path 'data/retail.duckdb'
     Invoke-RetailStep $python @('-m','pytest','-q')
     Set-Content 'data/.ready' 'verified'
 }
-Invoke-RetailStep npm.cmd @('--prefix','frontend','install')
+Invoke-RetailStep npm.cmd @('--prefix','frontend','ci')
 Invoke-RetailStep npm.cmd @('--prefix','frontend','run','build')
 Invoke-RetailStep $python @('-m','uvicorn','backend.main:app','--host','127.0.0.1','--port','3000')

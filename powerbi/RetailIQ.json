@@ -1,0 +1,10 @@
+{
+  "name": "RetailIQ",
+  "dataColors": ["#235FE1","#078464","#7257C9","#2583B0","#CE6A42","#C3435D","#516484","#97ACC8"],
+  "background": "#FFFFFF",
+  "foreground": "#13223B",
+  "tableAccent": "#235FE1",
+  "good": "#078464",
+  "neutral": "#CA8416",
+  "bad": "#BE3654"
+}

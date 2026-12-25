@@ -54,16 +54,20 @@ docker compose up
 
 The warehouse and exports persist in named volumes. Stop with `docker compose down`. Keep the service local because it has no user authentication. A local server can serve the dashboard, while GitHub hosts the code.
 
-## GitHub publication
+## Updating the repository
 
-Check the staged file list for secrets and generated data. Use the existing repository, preserve any remote commits, and verify the branch after the push. If the repository is empty and no remote exists, the following commands apply to the saved local Git project.
+The main repository is [gajjarpratham001-web/RetailIQ](https://github.com/gajjarpratham001-web/RetailIQ). To verify a fresh checkout, compare the local and remote commit identifiers. To publish subsequent changes, choose the files explicitly and check the staged diff for credentials and generated data.
 
 ```powershell
 git status --short
-git remote add origin https://github.com/gajjarpratham001-web/RetailIQ.git
-git push -u origin main
 git rev-parse HEAD
 git ls-remote origin refs/heads/main
+git switch -c improve-retailiq
+# Edit tracked source files, then review changes
+git add -p
+git diff --cached
+git commit -m "Improve RetailIQ analysis"
+git push -u origin improve-retailiq
 ```
 
-The two commit identifiers should match. GitHub Actions requires access to the UCI and package download hosts. Check the Actions run separately.
+Open a pull request and check the GitHub Actions results before merging. CI needs access to the UCI and package download hosts.
