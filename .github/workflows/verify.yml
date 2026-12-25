@@ -86,3 +86,38 @@ jobs:
           curl --fail http://127.0.0.1:3000/openapi.json | grep -q 'api/overview'
       - if: always()
         run: docker compose down
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Run the Windows launcher in a clean project directory
+        shell: powershell
+        run: |
+          .\scripts\Start.ps1 -CheckOnly -Rebuild -PythonExe (Get-Command python.exe).Source
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify Windows imports and dashboard on port 3000
+        shell: powershell
+        run: |
+          $python = '.\.venv-win\Scripts\python.exe'
+          & $python -c "import importlib.util; assert importlib.util.find_spec('pyarrow') is None"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $server = Start-Process -FilePath $python -ArgumentList '-m uvicorn backend.main:app --host 127.0.0.1 --port 3000' -PassThru -NoNewWindow
+          try {
+            curl.exe --fail --retry 8 --retry-connrefused http://127.0.0.1:3000/
+            if ($LASTEXITCODE -ne 0) { throw 'Dashboard not listening' }
+            $result = Invoke-RestMethod http://127.0.0.1:3000/api/overview
+            if ($result.current.orders -ne 18957) { throw 'Overview did not reconcile' }
+          } finally {
+            if (!$server.HasExited) { Stop-Process -Id $server.Id }
+          }

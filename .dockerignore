@@ -1,6 +1,7 @@
 .git
 .env
 .venv
+.venv-win
 data
 **/__pycache__
 **/node_modules

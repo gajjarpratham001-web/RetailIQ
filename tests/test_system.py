@@ -3,7 +3,6 @@
 from pathlib import Path
 import json
 import pytest
-import pyarrow.parquet as pq
 from fastapi.testclient import TestClient
 from backend.main import app, Scenario, simulate
 from pipelines.config import connect
@@ -119,7 +118,7 @@ def test_cohort_censoring():
 def test_export_grain(name):
     with connect(True) as db:
         assert (
-            pq.read_metadata(f"powerbi/export/{name}.parquet").num_rows
+            db.read_parquet(f"powerbi/export/{name}.parquet").count("*").fetchone()[0]
             == db.table(name).count("*").fetchone()[0]
         )
 

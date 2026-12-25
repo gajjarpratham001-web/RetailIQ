@@ -61,6 +61,10 @@ Open **[http://127.0.0.1:3000](http://127.0.0.1:3000)**. Expect £9,350,947 net 
 
 For the manual database setup, independent API and frontend commands and offline workbook import, see [Deployment](docs/DEPLOYMENT.md). DuckDB creates a local database at `data/retail.duckdb`. No database password is required. If automatic download fails, place the original workbook at `data/raw/online_retail_II.xlsx`.
 
+### Updating a Windows installation
+
+If the old launcher stopped while importing PyArrow, update the checkout with `git pull --ff-only` and run `.\scripts\Start.ps1` from the repository root. Windows uses a separate `.venv-win` environment and DuckDB's native Parquet support. The previous `.venv` stays untouched. No application-control settings need changing. Wait for **Uvicorn running** before opening the address. If another library is blocked, consult the device administrator.
+
 ### Linux or macOS
 
 ```bash
@@ -95,7 +99,7 @@ The two sheets contain **1,067,371 raw lines**. Matching repeated occurrences ac
 
 ```mermaid
 flowchart LR
-  UCI[UCI workbook] --> Raw[Calamine and PyArrow]
+  UCI[UCI workbook] --> Raw[Calamine and Parquet]
   Raw --> Audit[Line-level audit]
   Audit --> DB[(DuckDB star)]
   DB --> dbt[dbt marts and checks]

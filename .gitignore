@@ -1,4 +1,5 @@
 .venv/
+.venv-win/
 .env
 __pycache__/
 data/

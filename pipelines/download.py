@@ -2,6 +2,8 @@
 
 from pathlib import Path
 from zipfile import ZipFile
+import sys
+import duckdb
 import hashlib
 import shutil
 from urllib.request import urlopen
@@ -52,8 +54,14 @@ def extract() -> Path:
             sheet["sheet"] = name
             sheet["row_no"] = sheet.index + 2
         df = pd.concat(sheets.values(), ignore_index=True)
-        df.to_parquet(raw.with_suffix(".tmp"), index=False)
-        raw.with_suffix(".tmp").replace(raw)
+        temp = raw.with_suffix(".tmp")
+        if sys.platform == "win32":
+            # The Windows install uses no PyArrow native extensions.
+            with duckdb.connect() as db:
+                db.from_df(df).write_parquet(str(temp), compression="snappy")
+        else:
+            df.to_parquet(temp, index=False, engine="pyarrow")
+        temp.replace(raw)
     return raw
 
 

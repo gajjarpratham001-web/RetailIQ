@@ -4,7 +4,7 @@ The local deployment consists of a read-only FastAPI service serving a Vite prod
 
 ```mermaid
 flowchart LR
-  UCI[UCI workbook] --> ETL[Python and PyArrow]
+  UCI[UCI workbook] --> ETL[Python and Parquet]
   ETL --> D[(DuckDB)]
   D --> M[dbt transformations and tests]
   D --> ML[Model training and evaluation]
@@ -40,3 +40,5 @@ erDiagram
 ```
 
 The forecast uses future dates beyond the historical calendar. Cohort and rule tables have their own grains. Use separate visual axes in Power BI. dbt builds QA marts from the same fact table and can run independently after ETL. The application reads DuckDB directly. Production hardening would add authenticated access, monitored scheduled releases, versioned model registries and atomic swaps after all tests pass.
+
+DuckDB writes the Parquet cache on Windows. Other platforms use PyArrow. DuckDB checks exported row counts across all supported platforms.

@@ -1,21 +1,22 @@
 # Deployment guide
 
-These commands assume the source tree is available. Use Python 3.12, Node.js 24, npm and Git. Use a short path such as C:\work\RetailIQ on Windows. The verified runtime was Linux. Windows and Docker commands are provided for local reproduction.
+These commands assume the source tree is available. Use Python 3.12, Node.js 24, npm and Git. Use a short path such as C:\work\RetailIQ on Windows. The Windows launcher uses a dedicated .venv-win environment. DuckDB handles the workbook cache and Power BI exports on Windows without PyArrow.
 
 ## Windows PowerShell
 
 Run in the repository root. No separate database server is necessary. The pipeline creates data/retail.duckdb, the analytical tables, JSON metrics and Power BI exports.
 
 ```powershell
-py -3.12 -m venv .venv
-$py = ".\.venv\Scripts\python.exe"
+$env:PYTHONUTF8 = "1"
+py -3.12 -m venv .venv-win
+$py = ".\.venv-win\Scripts\python.exe"
 $env:OMP_NUM_THREADS = "2"
 $env:OPENBLAS_NUM_THREADS = "1"
 & $py -m pip install -r requirements.txt
 & $py -m pipelines.run
-.\.venv\Scripts\dbt.exe build --project-dir dbt --profiles-dir dbt
+.\.venv-win\Scripts\dbt.exe build --project-dir dbt --profiles-dir dbt
 & $py -m pytest -q
-.\.venv\Scripts\ruff.exe check .
+.\.venv-win\Scripts\ruff.exe check .
 npm.cmd --prefix frontend ci
 npm.cmd --prefix frontend run build
 & $py -m uvicorn backend.main:app --host 127.0.0.1 --port 3000
@@ -28,7 +29,7 @@ Open http://127.0.0.1:3000 and inspect the schema at http://127.0.0.1:3000/docs.
 Run the following in two PowerShell windows from the same root after building the warehouse. The Vite server proxies API traffic to port 9000.
 
 ```powershell
-.\.venv\Scripts\python.exe -m uvicorn backend.main:app --port 9000 --reload
+.\.venv-win\Scripts\python.exe -m uvicorn backend.main:app --port 9000 --reload
 ```
 
 ```powershell
@@ -40,7 +41,7 @@ npm.cmd --prefix frontend run dev -- --port 5173
 The download helper can run alone with `python -m pipelines.download`. If downloading fails, manually download the [UCI archive](https://archive.ics.uci.edu/dataset/502/online+retail+ii) and extract online_retail_II.xlsx into data/raw without renaming sheets. Run the pipeline again. Keep services stopped during rebuilds. The default DuckDB configuration expects a single batch writer. Use RETAIL_DB consistently in the API, dbt and pipeline shells if overriding the database path.
 
 ```powershell
-.\.venv\Scripts\python.exe -c "import duckdb; print(duckdb.connect('data/retail.duckdb',read_only=True).sql('select * from monthly order by 1 desc limit 3'))"
+.\.venv-win\Scripts\python.exe -c "import duckdb; print(duckdb.connect('data/retail.duckdb',read_only=True).sql('select * from monthly order by 1 desc limit 3'))"
 ```
 
 ## Containers
