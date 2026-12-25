@@ -1,0 +1,7 @@
+retailiq:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('RETAIL_DB', 'data/retail.duckdb') }}"
+      threads: 2

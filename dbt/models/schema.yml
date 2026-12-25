@@ -1,0 +1,20 @@
+version: 2
+sources:
+  - name: warehouse
+    schema: main
+    tables:
+      - name: fact_order_lines
+        columns:
+          - name: invoice
+            data_tests: [not_null]
+          - name: sku
+            data_tests: [not_null]
+models:
+  - name: mart_customers
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+  - name: mart_markets
+    columns:
+      - name: country
+        data_tests: [not_null]

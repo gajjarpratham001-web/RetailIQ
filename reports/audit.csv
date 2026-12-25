@@ -1,0 +1,6 @@
+disposition,line_count,signed_gbp,anonymous_lines,possible_repeats,missing_names,large_lines
+Sale,1014945,19699784.97,226758,11731,0,10
+Sheet overlap,22523,377488.45,7720,321,107,6
+Credit,17973,-719656.34,332,59,0,3
+Nonpositive price or zero quantity,6029,-158676.14,5959,10,4275,5
+Other codes,5901,88309.61,2238,12,0,62

@@ -1,0 +1,7 @@
+name: retailiq
+version: '1.0'
+profile: retailiq
+models:
+  retailiq:
+    marts:
+      +materialized: table

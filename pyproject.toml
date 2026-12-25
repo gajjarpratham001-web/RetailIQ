@@ -1,0 +1,7 @@
+[tool.ruff]
+target-version = "py312"
+extend-exclude = ["frontend", "data", "dbt"]
+[tool.ruff.lint]
+select = ["E9","F"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
