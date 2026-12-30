@@ -36,3 +36,16 @@ SELECT c.day, sum(greatest(r.draw,0)) AS total,
  sum(IF(k.volume_rank<=5,greatest(r.draw,0),0)) AS baseline
 FROM calendar c LEFT JOIN rush r ON c.day=r.day AND r.period='AM'
 LEFT JOIN rankings k USING(id) GROUP BY c.day;
+
+-- Sensitivity check. Keep the same dates and rankings across list sizes.
+CREATE OR REPLACE VIEW sensitivity AS
+WITH sizes(k) AS (VALUES (3),(5),(10),(15)),
+outcomes AS (
+  SELECT k, sum(greatest(draw,0)) AS network_loss,
+     sum(if(loss_rank<=k,greatest(draw,0),0)) AS selected,
+     sum(if(volume_rank<=k,greatest(draw,0),0)) AS baseline
+  FROM rush LEFT JOIN rankings USING(id) CROSS JOIN sizes
+  WHERE period='AM' AND day>='2025-10-01'
+  GROUP BY k
+)
+SELECT *,round(100*(selected/baseline-1),2) AS lift_pct FROM outcomes ORDER BY k;

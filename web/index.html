@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101d38" />
+    <title>DockShift · Bike share analytics</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="data/network.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#overview"
+          ><img src="mark.svg" width="36" height="36" alt="" />DockShift</a
+        >
+        <nav aria-label="Analysis">
+          <a href="#overview" data-icon="grid">Overview</a>
+          <a href="#stations" data-icon="arrows">Station balance</a>
+          <a href="#test" data-icon="flask">Strategy test</a>
+        </nav>
+        <button id="notes" data-icon="info">Data notes</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <div>
+          <h1></h1>
+          <div id="subtitle"></div>
+        </div>
+        <div class="controls">
+          <label class="filter" data-icon="pin"
+            ><select aria-label="City" id="city">
+              <option value="">Both cities</option>
+              <option value="JC">Jersey City</option>
+              <option value="HB">Hoboken</option>
+            </select></label
+          >
+          <label class="filter" data-icon="calendar"
+            ><select aria-label="Period" id="quarter">
+              <option value="0">Full year 2025</option>
+              <option value="1">Q1 2025</option>
+              <option value="2">Q2 2025</option>
+              <option value="3">Q3 2025</option>
+              <option value="4">Q4 2025</option>
+            </select></label
+          >
+          <button id="download" data-icon="download">Export CSV</button>
+        </div>
+      </div>
+      <div id="view"></div>
+      <footer>
+        <span
+          >Source ·
+          <a
+            href="https://citibikenyc.com/system-data"
+            target="_blank"
+            rel="noopener"
+            >Citi Bike System Data</a
+          ></span
+        ><span>Historical data · January 2024 – December 2025</span>
+      </footer>
+    </main>
+    <dialog aria-labelledby="modal-title"><div id="modal"></div></dialog>
+    <div id="tooltip" role="tooltip" hidden></div>
+  </body>
+</html>

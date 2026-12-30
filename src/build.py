@@ -59,13 +59,14 @@ def publish(db):
         'starts': rows('SELECT * FROM starts ORDER BY mo,id'),
         'flow': rows('SELECT * FROM flow ORDER BY mo,period,id'),
         'audit': rows('SELECT year(t0) AS yr,outcome,count(*) AS n FROM audit GROUP BY ALL ORDER BY 1,2'),
+        'sizes': rows('SELECT * FROM sensitivity ORDER BY k'),
         'test': rows('SELECT * FROM holdout ORDER BY day'),
         'picks': rows("""SELECT k.*, s.name FROM rankings k JOIN stations s USING(id)
                          WHERE loss_rank<=5 OR volume_rank<=5 ORDER BY loss_rank"""),
     }
     check(data)
-    for key in ('months', 'audit', 'test', 'picks'):
-        with (ROOT / 'reports' / f'{key}.csv').open('w', newline='') as out:
+    for key in ('months', 'audit', 'test', 'picks', 'sizes'):
+        with (ROOT / 'reports' / ('sensitivity.csv' if key == 'sizes' else f'{key}.csv')).open('w', encoding='utf-8', newline='') as out:
             writer = csv.DictWriter(out, data[key][0].keys(), lineterminator='\n')
             writer.writeheader()
             writer.writerows(data[key])
